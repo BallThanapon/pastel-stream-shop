@@ -34,7 +34,7 @@ api.interceptors.response.use(
       window.localStorage.removeItem('pastel_user');
 
       if (!isAuthPage) {
-        window.location.href = '/login?expired=1';
+        window.location.href = '/streamapp/login?expired=1';
       }
     }
     return Promise.reject(error);

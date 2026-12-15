@@ -4,7 +4,6 @@ const AppError = require('../utils/appError');
 
 function authenticateJWT(req, res, next) {
   try {
-    console.log(env.jwt.expiresIn);
     
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
