@@ -33,6 +33,7 @@ import {
   PersonAddAltRounded,
   MenuRounded,
   PlayArrowRounded,
+  AdminPanelSettingsRounded,
 } from '@mui/icons-material';
 import { useThemeMode } from '../contexts/ThemeModeContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -51,6 +52,9 @@ export default function Navbar() {
           { label: 'เติมเงินเข้ากระเป๋า', href: '/topup', icon: <AccountBalanceWalletRounded fontSize="small" /> },
           { label: 'ประวัติการซื้อ & รหัสที่ได้', href: '/orders', icon: <ReceiptLongRounded fontSize="small" /> },
         ]
+      : []),
+    ...(user?.role === 'admin'
+      ? [{ label: 'จัดการระบบ', href: '/admin', icon: <AdminPanelSettingsRounded fontSize="small" /> }]
       : []),
   ];
 

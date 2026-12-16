@@ -21,6 +21,13 @@ async function initializeDatabase() {
     try {
       const connection = await pool.getConnection();
       await connection.query("SET NAMES 'utf8mb4'");
+      await connection.query(`CREATE TABLE IF NOT EXISTS expenses (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        description VARCHAR(255) NOT NULL,
+        amount DECIMAL(10, 2) NOT NULL,
+        expense_date DATE NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
 
       const [existingDemo] = await connection.execute(
         'SELECT id FROM users WHERE email = ? LIMIT 1',
@@ -34,6 +41,19 @@ async function initializeDatabase() {
           ['ลูกค้าสายพาสเทล', 'demo@pastelstream.com', passwordHash, 500.0, 'user']
         );
         console.log('[DB] Seeded demo user: demo@pastelstream.com / password123');
+      }
+
+      const [existingAdmin] = await connection.execute(
+        'SELECT id FROM users WHERE email = ? LIMIT 1',
+        ['admin@pastelstream.com']
+      );
+      if (existingAdmin.length === 0) {
+        const passwordHash = await bcrypt.hash('admin1234', 10);
+        await connection.execute(
+          'INSERT INTO users (username, email, password_hash, balance, role) VALUES (?, ?, ?, ?, ?)',
+          ['ผู้ดูแลระบบ', 'admin@pastelstream.com', passwordHash, 0, 'admin']
+        );
+        console.log('[DB] Seeded admin user: admin@pastelstream.com / admin1234');
       }
 
       connection.release();

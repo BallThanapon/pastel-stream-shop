@@ -5,6 +5,7 @@ const authRoutes = require('./routes/auth.routes');
 const catalogRoutes = require('./routes/catalog.routes');
 const walletRoutes = require('./routes/wallet.routes');
 const orderRoutes = require('./routes/order.routes');
+const adminRoutes = require('./routes/admin.routes');
 const { errorHandler } = require('./middlewares/error.middleware');
 const AppError = require('./utils/appError');
 
@@ -31,6 +32,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/catalog', catalogRoutes);
 app.use('/api/wallet', walletRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use((req, res, next) => {
   next(new AppError(`ไม่พบเส้นทาง API: ${req.originalUrl}`, 404));

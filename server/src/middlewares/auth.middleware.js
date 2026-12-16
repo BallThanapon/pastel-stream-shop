@@ -4,7 +4,6 @@ const AppError = require('../utils/appError');
 
 function authenticateJWT(req, res, next) {
   try {
-    
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       throw new AppError('กรุณาเข้าสู่ระบบก่อนทำรายการ (ไม่พบ Token ยืนยันตัวตน)', 401);
@@ -19,6 +18,9 @@ function authenticateJWT(req, res, next) {
       role: decoded.role,
     };
 
+    console.log(req.user);
+    
+
     next();
   } catch (error) {
     if (error.name === 'TokenExpiredError') {
@@ -31,6 +33,16 @@ function authenticateJWT(req, res, next) {
   }
 }
 
+function authorizeRoles(...roles) {
+  return (req, res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return next(new AppError('คุณไม่มีสิทธิ์เข้าถึงส่วนนี้', 403));
+    }
+    next();
+  };
+}
+
 module.exports = {
   authenticateJWT,
+  authorizeRoles,
 };
