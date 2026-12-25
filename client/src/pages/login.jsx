@@ -77,7 +77,7 @@ export default function LoginPage() {
             sx={{
               p: 2,
               mb: 3,
-              borderRadius: 3.5,
+              borderRadius: 1,
               backgroundColor: alpha(theme.palette.secondary.main, 0.1),
               border: `1px dashed ${alpha(theme.palette.secondary.main, 0.4)}`,
               display: 'flex',

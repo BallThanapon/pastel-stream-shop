@@ -139,7 +139,7 @@ export default function ProductCard({ product, onBuyClick }) {
                   onClick={() => setSelectedPlanId(plan.id)}
                   sx={{
                     p: 1.2,
-                    borderRadius: 3,
+                    borderRadius: 1,
                     cursor: 'pointer',
                     position: 'relative',
                     transition: 'all 0.18s ease',

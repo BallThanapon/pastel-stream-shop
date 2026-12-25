@@ -104,7 +104,7 @@ export default function HomePage() {
         sx={{
           p: { xs: 3, sm: 4.5, md: 5.5 },
           mb: 4.5,
-          borderRadius: 6,
+          borderRadius: 2,
           position: 'relative',
           overflow: 'hidden',
           background: isDark
@@ -185,7 +185,7 @@ export default function HomePage() {
                   elevation={0}
                   sx={{
                     p: 2,
-                    borderRadius: 4,
+                    borderRadius: 2,
                     display: 'flex',
                     alignItems: 'center',
                     gap: 2,

@@ -161,7 +161,7 @@ export default function PurchaseDialog({ open, onClose, product, plan, onPurchas
               sx={{
                 p: 2.2,
                 mb: 2.5,
-                borderRadius: 3.5,
+                borderRadius: 1,
                 backgroundColor: alpha(product.accent_color || theme.palette.primary.main, 0.1),
                 border: `1px solid ${alpha(product.accent_color || theme.palette.primary.main, 0.25)}`,
               }}

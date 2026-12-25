@@ -135,7 +135,8 @@ export default function Navbar() {
                     sx={{
                       color: active ? 'primary.main' : 'text.primary',
                       backgroundColor: active ? alpha(theme.palette.primary.main, 0.12) : 'transparent',
-                      fontWeight: active ? 700 : 500,
+                      fontWeight: active ? 700 : 200,
+                      fontSize:10,
                       px: 2,
                       '&:hover': {
                         backgroundColor: alpha(theme.palette.primary.main, 0.1),
